@@ -1,0 +1,377 @@
+.screen {
+  position: relative;
+  isolation: isolate;
+  padding-top: 22px;
+  animation: enter 220ms cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.homeLink { margin-left: clamp(16px, 4vw, 58px); }
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(12px, 2vw, 30px);
+  margin-top: 20px;
+  padding-inline: clamp(16px, 4vw, 58px);
+  min-width: 0;
+}
+
+.screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/playlist/crater-relief.webp") right -75px top -106px / clamp(290px, 52vw, 580px) auto no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 56% 390px at 100% 0%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 390px at 100% 0%, #000 42%, transparent 100%);
+  opacity: .78;
+  pointer-events: none;
+  content: "";
+}
+
+.artwork {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  min-width: 0;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.recordFrame {
+  position: relative;
+  width: min(100%, 500px);
+  width: min(100%, 500px, max(260px, calc(100svh - 300px)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.recordFrame:focus { outline: none; }
+
+.recordViewport {
+  position: absolute;
+  inset: -10px;
+  padding: 10px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.recordSlide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 50%;
+}
+
+.recordDetails {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.recordFrame[data-details-visible="true"] .recordDetails,
+.recordFrame:has(:focus-visible) .recordDetails { opacity: 1; }
+
+.recordFrame[data-details-visible="false"]:not(:has(:focus-visible)) .recordDetails :is(button, .seekHitArea, .seekThumb) {
+  pointer-events: none;
+}
+
+.recordControls {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, 1vw, 8px);
+  transform: translate(-50%, -50%);
+}
+
+.recordControls button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ebefff36;
+  border-radius: 50%;
+  color: #f6f5fb;
+  background: #1817219e;
+  box-shadow: inset 0 1px 1px #fff2;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.recordControls .recordToggle {
+  width: 44px;
+  height: 44px;
+}
+
+.recordControls button:hover { background-color: #181721e8; }
+.recordControls button:focus-visible { outline-color: #fff; }
+
+.recordTime {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 82%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #f6f5fb;
+  background: #181721e8;
+  box-shadow: inset 0 1px 1px #ffffff30;
+  font-size: clamp(.65rem, 1.15vw, .82rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.recordProgress {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.recordProgress circle, .recordProgress path { vector-effect: non-scaling-stroke; }
+.recordOutline, .seekTrack, .seekFill, .seekHitArea { fill: none; }
+.recordOutline { stroke: #33313640; }
+.seekTrack { stroke: #68658b68; stroke-width: 3; }
+.seekFill { stroke: #545890; stroke-width: 3; stroke-linecap: round; }
+.seekHitArea { stroke: transparent; stroke-width: 28; pointer-events: stroke; touch-action: none; cursor: grab; }
+.seekThumb {
+  fill: #f7f6ff;
+  stroke: #545890;
+  stroke-width: 2;
+  pointer-events: all;
+  touch-action: none;
+  cursor: grab;
+}
+.recordProgress g:active :is(.seekHitArea, .seekThumb) { cursor: grabbing; }
+.recordProgress g:focus-visible { outline: none; }
+.recordProgress g:focus-visible .seekTrack { stroke: #454974; stroke-width: 5; }
+
+.record {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  isolation: isolate;
+  animation: rotate 24s linear infinite paused;
+}
+.record::before, .record::after { position: absolute; border-radius: 50%; content: ""; }
+.record::before {
+  z-index: -2;
+  inset: 4%;
+  background: repeating-radial-gradient(circle, #26242a 0 2px, #333137 3px 4px);
+  box-shadow: 0 8px 21px #26233b38;
+}
+.record::after { z-index: -1; inset: 0; background: url("/playlist/lunar-vinyl.webp") center / contain no-repeat; }
+.record[data-playing="true"] { animation-play-state: running; }
+
+.label {
+  position: absolute;
+  inset: 31%;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #333136;
+  box-shadow: 0 0 0 1px #ffffff25;
+}
+.recordCover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.label .spindle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #242228;
+  box-shadow: 0 0 0 1px #ffffff30;
+  transform: translate(-50%, -50%);
+}
+
+.hero {
+  grid-column: 2;
+  min-width: 0;
+  padding: 18px 0 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.glassControl { composes: control from "./track-artwork.module.css"; }
+
+.actions button {
+  display: grid;
+  width: 42px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-light-edge);
+  border-radius: 12px;
+  color: #4e4a53;
+  background: var(--glass-light);
+  cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+.actions button > span {
+  display: grid;
+  place-items: center;
+}
+.actions button:hover { background-color: var(--glass-light-hover); }
+.actions button[aria-pressed="true"] {
+  border-color: var(--night);
+  color: var(--moon);
+  background: var(--glass-selected);
+  box-shadow: var(--glass-dark-depth);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  margin: 0 0 12px;
+  font-size: clamp(2.3rem, 5.9vw, 4.5rem);
+  font-weight: 760;
+  line-height: .97;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genres button {
+  display: block;
+  min-height: 30px;
+  padding: 3px 11px;
+  border: 1px solid var(--glass-light-edge);
+  border-radius: 999px;
+  color: #46445a;
+  background: var(--glass-light);
+  font-size: .78rem;
+  font-weight: 620;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.genres button:hover {
+  border-color: #666c9366;
+  background-color: var(--glass-light-hover);
+}
+
+.content {
+  grid-column: 2;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+.listHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 10px 8px; }
+.listHeading h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 1.2rem; font-weight: 760; }
+.listHeading h2 span, .time { color: #605d65; font-size: .78rem; font-weight: 580; font-variant-numeric: tabular-nums; }
+.trackList { margin: 0; padding: 0; list-style: none; }
+.trackList li { border-top: 1px solid #3331361a; }
+.trackRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 11px;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.trackCover { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; }
+.trackCover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.trackRow:hover { background: #ffffff70; }
+.trackRow[aria-current="true"] {
+  background: var(--glass-light);
+  box-shadow: var(--glass-light-depth);
+}
+.trackRow:focus-visible { outline-offset: -2px; }
+.trackIndex { display: grid; justify-items: center; color: #605d65; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.trackIndex svg { display: none; }
+.trackRow:is(:hover, :focus-within, [aria-current="true"]) .trackIndex span { display: none; }
+.trackRow:is(:hover, :focus-within, [aria-current="true"]) .trackIndex svg { display: block; }
+.trackName { display: grid; min-width: 0; gap: 3px; }
+.trackName strong, .trackName small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trackName strong { font-size: .88rem; font-weight: 700; }
+.trackName small, .error { color: #605d65; font-size: .76rem; }
+.error { margin: 12px; }
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes enter { from { opacity: 0; } }
+
+.related {
+  margin: 12px clamp(16px, 4vw, 58px) 0;
+  padding-top: 22px;
+  border-top: 1px solid #33313622;
+}
+
+.related h2 {
+  margin: 0 0 18px;
+  color: var(--night);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+.relatedGrid { composes: playlistRail from "./guest-app.module.css"; }
+
+@media (max-width: 1050px) {
+  .recordTime { top: 68%; left: 50%; }
+}
+
+@media (max-width: 690px) {
+  .screen { padding-top: 16px; }
+  .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; margin-top: 12px; }
+  .artwork { grid-area: auto; }
+  .screen::before { background-position: right -62px top -45px; -webkit-mask-image: radial-gradient(ellipse 78% 245px at 100% 0%, #000 38%, transparent 100%); mask-image: radial-gradient(ellipse 78% 245px at 100% 0%, #000 38%, transparent 100%); opacity: .6; }
+  .recordFrame { width: min(100%, 340px); width: min(100%, 340px, max(190px, calc(100svh - 290px))); }
+  .recordSlide { padding: 4px; }
+  .hero { grid-column: 1; padding: 12px 0 18px; }
+  .hero h1 { margin-bottom: 7px; font-size: clamp(1.72rem, 6.7vw, 2.85rem); }
+  .genres button { min-height: 28px; padding-inline: 8px; font-size: .73rem; }
+  .actions { margin-top: 12px; }
+  .content { grid-column: 1; padding: 4px 0 17px; }
+  .trackRow { grid-template-columns: 18px 38px minmax(0, 1fr) auto; gap: 8px; padding-inline: 8px; }
+  .listHeading { margin-inline: 8px; }
+  .related { margin-top: 8px; padding-top: 18px; }
+  .relatedGrid h3 a { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .record { animation: none; }
+  .recordDetails { transition: none; }
+  .actions button, .genres button { transition: none; }
+}
+
+.author { margin: 0 0 18px; color: var(--slate); font-size: .85rem; }
+
+.trackHitArea { position: absolute; z-index: 1; inset: 0; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.trackHitArea:focus-visible { outline-offset: -2px; }
+.trackRow a { position: relative; z-index: 2; }

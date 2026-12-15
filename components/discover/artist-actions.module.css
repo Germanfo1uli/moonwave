@@ -1,0 +1,13 @@
+.follow, .menu summary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 8px; padding: 0 16px; border: 1px solid var(--glass-light-edge); border-radius: 14px; color: var(--night); background: var(--glass-light); box-shadow: var(--glass-light-depth); cursor: pointer; font-size: .85rem; font-weight: 650; }
+.follow:hover, .menu summary:hover { background-color: var(--glass-light-hover); }
+.follow[aria-pressed="true"] { background: var(--glass-selected); color: var(--moon); }
+.menu { position: relative; }
+.menu summary { width: 44px; padding: 0; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::marker { content: ""; }
+.menu summary:focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; }
+.menuPanel { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: max-content; max-width: min(290px, calc(100vw - 28px)); padding: 6px; border: 1px solid var(--glass-light-edge); border-radius: 16px; color: var(--night); background: var(--moon); box-shadow: var(--glass-light-depth), 0 12px 30px #33313626; }
+.menuPanel button { display: flex; align-items: center; gap: 10px; min-height: 44px; width: 100%; padding: 9px 12px; border: 0; border-radius: 10px; color: inherit; background: transparent; text-align: left; font-size: .83rem; cursor: pointer; }
+.menuPanel button:hover { background: var(--glass-light); }
+.notice { flex-basis: 100%; margin: -4px 0 0; min-height: 20px; color: var(--slate); font-size: .76rem; line-height: 1.5; }
+@media (max-width: 620px) { .menu { margin-left: auto; } .follow, .menu summary { min-height: 40px; } .menu summary { width: 40px; } }

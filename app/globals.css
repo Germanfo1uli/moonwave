@@ -1,0 +1,54 @@
+/* globals.css */
+@import "tailwindcss";
+
+:root {
+  --blue: #333136;
+  --blue-bright: #6f6d72;
+  --ink: #333136;
+  --muted: #6f6d72;
+  --moon: #e9e8ee;
+  --mist: #b4b1b8;
+
+  --glass-atmosphere: radial-gradient(ellipse at 95% 0%, #d4d9ef 0%, transparent 55rem),
+    radial-gradient(ellipse at 0% 46%, #fbfafc 0%, transparent 42rem),
+    linear-gradient(145deg, #f4f1f6, #e9e8f0 54%, #e2e7f2);
+  --glass-chrome: linear-gradient(155deg, #f0efff12, transparent 64%), #2b2a34f2;
+  --glass-dark: linear-gradient(155deg, #f4f5ff1c, #b5c5f009);
+  --glass-dark-edge: #e9edff24;
+  --glass-dark-depth: inset 0 1px 0 #fff2, inset 0 -2px 4px #15172336, 0 3px 10px #15172320;
+  --glass-light: linear-gradient(155deg, #fffffff2, #dbe4f4c4);
+  --glass-light-edge: #6b71983d;
+  --glass-light-depth: inset 0 1px 1px #fffd, inset 0 -2px 4px #687ca424, 0 2px 5px #272f541a;
+  --glass-light-hover: #cad7ee;
+  --glass-selected: linear-gradient(155deg, #747895, #45485f 56%, #343649);
+  --glass-art-depth: 0 10px 22px #272c4626, 0 2px 6px #272c461a;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--moon);
+  font-family: var(--font-onest), "Segoe UI", Arial, sans-serif;
+}
+
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(111, 109, 114, 0.42);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

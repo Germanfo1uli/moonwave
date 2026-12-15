@@ -1,0 +1,4 @@
+.link { display: inline-flex; min-height: 44px; gap: 9px; align-items: center; padding: 0 16px; border: 1px solid var(--glass-dark-edge); border-radius: 12px; color: var(--moon); background: var(--glass-chrome); box-shadow: var(--glass-dark-depth), 0 4px 12px #3331361f; font-size: .85rem; font-weight: 650; text-decoration: none; }
+.link svg { transform: rotate(180deg); }
+.link:hover { background-color: var(--night); }
+.link:focus-visible { outline-color: var(--night); outline-offset: 4px; }
